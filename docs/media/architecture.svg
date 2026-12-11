@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#F2A900"/></marker>
+    <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4CC3E8"/></marker>
+    <style>
+      .bg{fill:#07111D}.own{fill:#132A42;stroke:#F2A900;stroke-width:1.8}.ext{fill:#0B1826;stroke:#3A5878;stroke-width:1.2;stroke-dasharray:5 4}
+      .t{fill:#EAF1F8;font-size:15px;font-weight:700}.s{fill:#9FB4C8;font-size:12px}.topic{fill:#4CC3E8;font-size:11.5px;font-family:Menlo,Consolas,monospace}
+      .w{stroke:#F2A900;stroke-width:2;fill:none}.f{stroke:#4CC3E8;stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="600" rx="10"/>
+  <text x="30" y="40" fill="#EAF1F8" font-size="20" font-weight="700">DX1 avionics: GPS-denied positioning and inspection camera</text>
+  <text x="30" y="62" class="s">Solid amber border: firmware in this repository. Dashed: off-the-shelf hardware and autopilot.</text>
+
+  <rect class="ext" x="30" y="100" width="230" height="110" rx="8"/>
+  <text x="46" y="128" class="t">7 Pozyx UWB anchors</text>
+  <text x="46" y="150" class="s">surveyed positions in the hangar</text>
+  <text x="46" y="168" class="s">two heights per site for 3D fixes</text>
+  <text x="46" y="186" class="s">12 m × 5.2 m layout</text>
+
+  <rect class="own" x="330" y="90" width="330" height="200" rx="8"/>
+  <text x="346" y="118" class="t">Main board: Teensy 4.1 + Pozyx tag</text>
+  <text x="346" y="142" class="s">3D UWB fix every 80 ms (12.5 Hz)</text>
+  <text x="346" y="160" class="s">±250 mm step limit per fix, 2-sample mean</text>
+  <text x="346" y="178" class="s">rotate the UWB frame to north, then</text>
+  <text x="346" y="196" class="s">metres → latitude / longitude / altitude</text>
+  <text x="346" y="214" class="s">sends MAVLink GPS_INPUT at 10 Hz</text>
+  <text x="346" y="232" class="s">reads HEARTBEAT (armed, AUTO/GUIDED) and RC</text>
+  <text x="346" y="250" class="s">schedules camera angle by altitude band,</text>
+  <text x="346" y="268" class="s">triggers photos, logs pose + attitude to SD</text>
+
+  <rect class="ext" x="740" y="100" width="260" height="110" rx="8"/>
+  <text x="756" y="128" class="t">ArduPilot flight controller</text>
+  <text x="756" y="150" class="s">GPS_INPUT fused by the EKF3</text>
+  <text x="756" y="168" class="s">→ position hold and waypoint</text>
+  <text x="756" y="186" class="s">flight with no satellite GPS</text>
+
+  <path class="w" d="M260 155 H322" marker-end="url(#a)"/>
+  <text x="266" y="145" class="topic">ranges</text>
+  <path class="w" d="M660 140 H732" marker-end="url(#a)"/>
+  <text x="664" y="130" class="topic">GPS_INPUT</text>
+  <path class="f" d="M740 190 H668" marker-end="url(#c)"/>
+  <text x="668" y="230" class="topic">HEARTBEAT, RC</text>
+
+  <rect class="ext" x="1030" y="100" width="140" height="110" rx="8"/>
+  <text x="1046" y="128" class="t">SD card</text>
+  <text x="1046" y="150" class="s">one log per</text>
+  <text x="1046" y="168" class="s">flight: x, y, z,</text>
+  <text x="1046" y="186" class="s">camera quaternion</text>
+  <path class="f" d="M660 270 H1100 V218" marker-end="url(#c)"/>
+
+  <rect class="own" x="330" y="360" width="330" height="200" rx="8"/>
+  <text x="346" y="388" class="t">Gimbal board: Teensy 4.0</text>
+  <text x="346" y="412" class="s">VL53L5CX 4×4 ToF range image at 50 Hz</text>
+  <text x="346" y="430" class="s">→ pitch and yaw of the surface ahead</text>
+  <text x="346" y="448" class="s">servo pointing with a rate limit</text>
+  <text x="346" y="466" class="s">camera trigger (500 ms pulse)</text>
+  <text x="346" y="484" class="s">BNO055 attitude as a quaternion,</text>
+  <text x="346" y="502" class="s">returned to the main board after each shot</text>
+
+  <path class="w" d="M440 290 V352" marker-end="url(#a)"/>
+  <text x="300" y="320" class="topic">SHOOT / ANGLE</text>
+  <path class="f" d="M560 360 V298" marker-end="url(#c)"/>
+  <text x="570" y="330" class="topic">attitude quaternion</text>
+  <text x="300" y="346" class="topic">CRC-16 serial frames</text>
+
+  <rect class="ext" x="740" y="380" width="260" height="160" rx="8"/>
+  <text x="756" y="408" class="t">Gimbal hardware</text>
+  <text x="756" y="430" class="s">servo-driven camera tilt (0–135°)</text>
+  <text x="756" y="448" class="s">camera shutter and mode lines</text>
+  <text x="756" y="466" class="s">VL53L5CX time-of-flight sensor</text>
+  <text x="756" y="484" class="s">BNO055 IMU</text>
+  <text x="756" y="502" class="s">3D-printed mount (cad/)</text>
+  <path class="w" d="M660 460 H732" marker-end="url(#a)"/>
+</svg>
